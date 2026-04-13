@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Rescisão Trabalhista 2026 | Calcule seus direitos CLT</title>
+  <meta name="description" content="Calcule gratuitamente sua rescisão trabalhista 2026. Saldo de salário, férias, 13º, aviso prévio, FGTS e multa de 40%. Atualizado com as regras da CLT." />
+  <meta name="keywords" content="calculadora rescisão trabalhista, calcular rescisão CLT, FGTS multa 40%, aviso prévio, verbas rescisórias 2026" />
+  <meta name="robots" content="index, follow" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Rescisão Trabalhista 2026",
+    "description": "Calcule gratuitamente suas verbas rescisórias conforme a CLT",
+    "applicationCategory": "FinanceApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface2: #f4f3ef;
+      --border: #e5e3dc;
+      --accent: #c84b31;
+      --green: #2d6a4f;
+      --text: #1c1c1a;
+      --muted: #6b6b5f;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .hero { background: var(--text); padding: 52px 20px 48px; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 20px; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 5vw, 42px); font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 12px; }
+    h1 span { color: #fca5a5; }
+    .subtitle { color: rgba(255,255,255,0.55); font-size: 14px; font-weight: 300; max-width: 460px; margin: 0 auto; line-height: 1.6; }
+
+    .wrapper { max-width: 720px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 14px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .card-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.02em; }
+
+    .input-wrap { position: relative; }
+    .prefix { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: var(--muted); pointer-events: none; }
+
+    input[type="text"], input[type="date"], select {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 500;
+      padding: 11px 12px 11px 38px; outline: none; transition: border-color 0.2s; -webkit-appearance: none;
+    }
+    input[type="date"] { padding-left: 12px; }
+    select { padding-left: 12px; cursor: pointer; }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .tipo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 400px) { .tipo-grid { grid-template-columns: 1fr; } }
+    .tipo-card input { display: none; }
+    .tipo-card label { display: block; background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: all 0.2s; margin: 0; }
+    .tipo-card label .tt { font-size: 13px; font-weight: 600; color: var(--text); display: block; margin-bottom: 2px; }
+    .tipo-card label .td { font-size: 11px; color: var(--muted); }
+    .tipo-card input:checked + label { border-color: var(--accent); background: #fff5f5; }
+    .tipo-card input:checked + label .tt { color: var(--accent); }
+
+    .btn { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; padding: 16px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 6px; }
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    #result { display: none; animation: fadeUp 0.4s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .total-box { background: var(--text); border-radius: var(--radius); padding: 32px 24px; text-align: center; margin-bottom: 14px; }
+    .total-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .total-value { font-family: 'Syne', sans-serif; font-size: clamp(36px, 8vw, 54px); font-weight: 800; letter-spacing: -0.03em; color: #86efac; margin-bottom: 8px; }
+    .total-sub { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+    .verbas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 480px) { .verbas-grid { grid-template-columns: 1fr; } }
+
+    .verba-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .verba-name { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+    .verba-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+    .verba-val.pos { color: var(--green); }
+    .verba-val.neg { color: var(--accent); }
+    .verba-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .obs-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 13px; color: #92400e; line-height: 1.6; margin-bottom: 14px; }
+
+    .btn-reset { width: 100%; background: transparent; border: 1px solid var(--border); border-radius: 10px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); padding: 13px; cursor: pointer; transition: all 0.2s; margin-top: 6px; }
+    .btn-reset:hover { border-color: var(--muted); color: var(--text); }
+
+    .faq { margin-top: 48px; }
+    .faq h2 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; background: none; border: none; color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; text-align: left; padding: 16px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q .arrow { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 11px; transition: transform 0.25s; }
+    .faq-item.open .arrow { transform: rotate(180deg); }
+    .faq-a { font-size: 13px; color: var(--muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 16px; }
+
+    footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--muted); line-height: 1.8; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">⚖️ CLT 2026</div>
+  <h1>Calculadora de<br><span>Rescisão Trabalhista</span></h1>
+  <p class="subtitle">Calcule todas as suas verbas rescisórias gratuitamente. Saldo de salário, férias, 13º, aviso prévio, FGTS e multa de 40%.</p>
+</div>
+
+<div class="wrapper">
+  <div id="form-card">
+
+    <div class="card">
+      <div class="card-title">📋 Dados do contrato</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Data de admissão</label>
+          <input type="date" id="admissao" />
+        </div>
+        <div class="field">
+          <label>Data de demissão</label>
+          <input type="date" id="demissao" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Salário bruto mensal</label>
+          <div class="input-wrap">
+            <span class="prefix">R$</span>
+            <input type="text" id="salario" placeholder="0,00" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Saldo FGTS acumulado</label>
+          <div class="input-wrap">
+            <span class="prefix">R$</span>
+            <input type="text" id="fgts" placeholder="0,00" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Dias de férias vencidas (não tiradas)</label>
+        <select id="ferias-vencidas">
+          <option value="0">Nenhuma (já tirei todas)</option>
+          <option value="30">30 dias (1 período completo)</option>
+          <option value="60">60 dias (2 períodos)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔖 Tipo de desligamento</div>
+      <div class="tipo-grid">
+        <div class="tipo-card">
+          <input type="radio" name="tipo" id="t1" value="semjusta" checked />
+          <label for="t1"><span class="tt">Demissão sem justa causa</span><span class="td">Empresa demitiu sem motivo</span></label>
+        </div>
+        <div class="tipo-card">
+          <input type="radio" name="tipo" id="t2" value="comjusta" />
+          <label for="t2"><span class="tt">Demissão com justa causa</span><span class="td">Falta grave do funcionário</span></label>
+        </div>
+        <div class="tipo-card">
+          <input type="radio" name="tipo" id="t3" value="pedido" />
+          <label for="t3"><span class="tt">Pedido de demissão</span><span class="td">Funcionário pediu demissão</span></label>
+        </div>
+        <div class="tipo-card">
+          <input type="radio" name="tipo" id="t4" value="acordo" />
+          <label for="t4"><span class="tt">Distrato (acordo)</span><span class="td">Acordo mútuo entre as partes</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚙️ Aviso prévio</div>
+      <div class="field">
+        <label>Como será o aviso prévio?</label>
+        <select id="aviso">
+          <option value="indenizado">Indenizado (não trabalharei o aviso)</option>
+          <option value="trabalhado">Trabalhado (trabalharei o aviso)</option>
+          <option value="nenhum">Não há aviso prévio</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn" onclick="calcular()">Calcular rescisão</button>
+  </div>
+
+  <div id="result">
+    <div class="total-box">
+      <div class="total-label">Total líquido a receber</div>
+      <div class="total-value" id="total-val">R$ 0,00</div>
+      <div class="total-sub" id="total-sub"></div>
+    </div>
+
+    <div class="verbas-grid" id="verbas-grid"></div>
+
+    <div class="obs-box" id="obs-box"></div>
+
+    <button class="btn-reset" onclick="resetar()">← Fazer novo cálculo</button>
+  </div>
+
+  <section class="faq">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">O que é a multa de 40% do FGTS?<span class="arrow">↓</span></button>
+      <div class="faq-a">Quando o empregado é demitido sem justa causa, a empresa é obrigada a pagar uma multa equivalente a 40% de todo o saldo do FGTS acumulado durante o contrato. Esse valor é pago diretamente ao trabalhador, além do saldo do FGTS que ele pode sacar.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Tenho direito a férias na rescisão?<span class="arrow">↓</span></button>
+      <div class="faq-a">Sim. Você tem direito a receber as férias vencidas (períodos completos não tirados) e as férias proporcionais (calculadas pelos meses trabalhados no período atual), ambas acrescidas de 1/3 constitucional.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Quem pediu demissão perde algum direito?<span class="arrow">↓</span></button>
+      <div class="faq-a">Sim. No pedido de demissão você perde o direito à multa de 40% do FGTS, ao saque do FGTS (exceto em casos específicos), ao seguro-desemprego e à indenização do aviso prévio. Você ainda tem direito ao saldo de salário, férias proporcionais + 1/3 e 13º proporcional.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">O que é o distrato (acordo)?<span class="arrow">↓</span></button>
+      <div class="faq-a">O distrato é uma modalidade criada pela Reforma Trabalhista de 2017 onde empregado e empregador concordam em encerrar o contrato. Nesse caso, a multa do FGTS é de 20% (metade), o trabalhador pode sacar 80% do FGTS, mas não tem direito ao seguro-desemprego.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Qual o prazo para pagamento da rescisão?<span class="arrow">↓</span></button>
+      <div class="faq-a">A empresa tem até 10 dias corridos após o término do contrato para pagar todas as verbas rescisórias. O descumprimento desse prazo gera multa de 1 salário em favor do empregado, conforme o artigo 477 da CLT.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Calculadora informativa. Consulte um advogado trabalhista para análise do seu caso.</p>
+    <p>Base legal: CLT atualizada 2026 · <a href="privacy.html">Política de Privacidade</a></p>
+  </footer>
+</div>
+
+<script>
+  function parseBRL(str) {
+    return parseFloat((str || '0').replace(/\./g, '').replace(',', '.')) || 0;
+  }
+  function formatBRL(val) {
+    return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  document.getElementById('salario').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g, '');
+    if (!v) { this.value = ''; return; }
+    this.value = (parseInt(v)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  });
+  document.getElementById('fgts').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g, '');
+    if (!v) { this.value = ''; return; }
+    this.value = (parseInt(v)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  });
+
+  function calcular() {
+    const admissao = document.getElementById('admissao').value;
+    const demissao = document.getElementById('demissao').value;
+    const salario  = parseBRL(document.getElementById('salario').value);
+    const fgtsSaldo = parseBRL(document.getElementById('fgts').value);
+    const feriasVenc = parseInt(document.getElementById('ferias-vencidas').value);
+    const tipo     = document.querySelector('input[name="tipo"]:checked').value;
+    const aviso    = document.getElementById('aviso').value;
+
+    if (!admissao || !demissao || salario <= 0) {
+      alert('Preencha as datas e o salário.');
+      return;
+    }
+
+    const dtAdm = new Date(admissao);
+    const dtDem = new Date(demissao);
+    if (dtDem <= dtAdm) { alert('A data de demissão deve ser após a admissão.'); return; }
+
+    // Tempo de serviço
+    const diffMs   = dtDem - dtAdm;
+    const diffDias = Math.floor(diffMs / (1000*60*60*24));
+    const meses    = diffDias / 30.44;
+    const anos     = Math.floor(meses / 12);
+    const mesesFrac = meses % 12;
+
+    // Saldo de salário (dias trabalhados no mês da demissão)
+    const diadem   = dtDem.getDate();
+    const diasMes  = new Date(dtDem.getFullYear(), dtDem.getMonth()+1, 0).getDate();
+    const saldo    = (salario / diasMes) * diadem;
+
+    // Férias proporcionais
+    const mesesPeriodo = Math.floor(mesesFrac); // meses no período aquisitivo atual
+    const feriasProp   = (salario / 12) * mesesPeriodo * (4/3); // + 1/3
+    const feriasVencVal = (salario * (feriasVenc/30)) * (4/3);
+
+    // 13º proporcional
+    const mesAno = dtDem.getMonth() + 1; // mês de demissão (1-12)
+    const decimoProp = (salario / 12) * mesAno;
+
+    // Aviso prévio (30 dias + 3 por ano)
+    const diasAviso = Math.min(30 + (anos * 3), 90);
+    let avisoVal = 0;
+    if (aviso === 'indenizado' && (tipo === 'semjusta' || tipo === 'acordo')) {
+      avisoVal = (salario / 30) * diasAviso;
+    }
+
+    // Multa FGTS
+    let multaFGTS = 0;
+    if (tipo === 'semjusta') multaFGTS = fgtsSaldo * 0.40;
+    if (tipo === 'acordo')   multaFGTS = fgtsSaldo * 0.20;
+
+    // Seguro desemprego (informativo)
+    const temSeguro = tipo === 'semjusta' && meses >= 12;
+
+    // Total bruto (simplificado, sem desconto IR/INSS nas verbas indenizatórias)
+    let total = saldo + feriasProp + feriasVencVal + decimoProp + avisoVal + multaFGTS;
+
+    // Com justa causa: perde férias proporcionais e 13º proporcional
+    if (tipo === 'comjusta') {
+      total = saldo + feriasVencVal;
+    }
+
+    // Preenche resultado
+    document.getElementById('total-val').textContent = formatBRL(total);
+    document.getElementById('total-sub').textContent =
+      `Contrato de ${anos} ano(s) e ${Math.floor(mesesFrac)} mês(es) — ${diffDias} dias`;
+
+    const verbas = [];
+
+    if (tipo !== 'comjusta') {
+      verbas.push({ name: 'Saldo de salário', val: saldo, pos: true, desc: `${diadem} dias trabalhados` });
+      verbas.push({ name: 'Férias proporcionais + 1/3', val: feriasProp, pos: true, desc: `${mesesPeriodo} meses no período` });
+      if (feriasVencVal > 0) verbas.push({ name: 'Férias vencidas + 1/3', val: feriasVencVal, pos: true, desc: `${feriasVenc} dias não tirados` });
+      verbas.push({ name: '13º proporcional', val: decimoProp, pos: true, desc: `${mesAno}/12 avos` });
+      if (avisoVal > 0) verbas.push({ name: 'Aviso prévio indenizado', val: avisoVal, pos: true, desc: `${diasAviso} dias` });
+      if (multaFGTS > 0) verbas.push({ name: tipo === 'acordo' ? 'Multa FGTS (20%)' : 'Multa FGTS (40%)', val: multaFGTS, pos: true, desc: 'Sobre saldo FGTS' });
+    } else {
+      verbas.push({ name: 'Saldo de salário', val: saldo, pos: true, desc: `${diadem} dias trabalhados` });
+      if (feriasVencVal > 0) verbas.push({ name: 'Férias vencidas + 1/3', val: feriasVencVal, pos: true, desc: 'Único direito mantido' });
+    }
+
+    const grid = document.getElementById('verbas-grid');
+    grid.innerHTML = verbas.map(v => `
+      <div class="verba-item">
+        <div class="verba-name">${v.name}</div>
+        <div class="verba-val ${v.pos ? 'pos' : 'neg'}">${formatBRL(v.val)}</div>
+        <div class="verba-desc">${v.desc}</div>
+      </div>
+    `).join('');
+
+    let obs = '';
+    if (tipo === 'semjusta') {
+      obs = `✅ <strong>Demissão sem justa causa:</strong> Você tem direito ao saque do FGTS${temSeguro ? ' e ao seguro-desemprego' : ''}. Prazo para pagamento: 10 dias corridos após a demissão.`;
+    } else if (tipo === 'comjusta') {
+      obs = `⚠️ <strong>Demissão com justa causa:</strong> Você perde direito ao FGTS, aviso prévio, 13º e férias proporcionais. Apenas saldo de salário e férias vencidas são devidos.`;
+    } else if (tipo === 'pedido') {
+      obs = `ℹ️ <strong>Pedido de demissão:</strong> Você não tem direito ao FGTS, multa ou seguro-desemprego. O aviso prévio deve ser cumprido (caso contrário, pode ser descontado do salário).`;
+    } else {
+      obs = `🤝 <strong>Distrato:</strong> Multa do FGTS de 20% e saque de 80% do saldo. Não há direito ao seguro-desemprego.`;
+    }
+    document.getElementById('obs-box').innerHTML = obs;
+
+    document.getElementById('form-card').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetar() {
+    document.getElementById('form-card').style.display = 'block';
+    document.getElementById('result').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleFaq(btn) { btn.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
